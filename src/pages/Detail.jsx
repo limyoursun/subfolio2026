@@ -9,6 +9,11 @@ function Detail() {
 
   if (!work) return null;
 
-  return <Project key={work.nameAbbr} {...work} />;
+  // 같은 종류 안에서 다음 프로젝트 (상세 페이지가 있는 것만)
+  const group = Data.filter((item) => item.type === work.type && item.detail !== false);
+  const idx = group.findIndex((item) => item.nameAbbr === work.nameAbbr);
+  const next = group.length > 1 ? group[(idx + 1) % group.length] : null;
+
+  return <Project key={work.nameAbbr} {...work} next={next} />;
 }
 export default Detail;

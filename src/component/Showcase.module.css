@@ -1,0 +1,289 @@
+@charset "utf-8";
+
+.wrap {
+  position: relative;
+  overflow: clip;
+  background: #fff;
+  padding-bottom: 8vh;
+}
+
+.heading {
+  width: 100%;
+  margin: 0;
+  padding: 16vh 0 6vh;
+  font-weight: 400;
+}
+
+/* ── 표 ── */
+.table {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid #111;
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  padding: 1.3rem 2.4rem;
+  border-bottom: 1px solid #111;
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #111;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 24rem minmax(0, 1fr) minmax(0, 1.25fr);
+  min-height: 40rem;
+  border-bottom: 1px solid #111;
+}
+
+.row:last-child { border-bottom: 1px solid #111; }
+
+.meta,
+.text {
+  padding: 3.2rem;
+  border-right: 1px solid #111;
+}
+
+/* 1열 */
+.meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.idx {
+  font-family: var(--mono);
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #111;
+}
+
+.chips {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.chips li {
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.3rem;
+  background: rgba(17, 17, 17, 0.08);
+  font-family: var(--mono);
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #111;
+}
+
+/* 2열 */
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(2.6rem, 2.6vw, 3.8rem);
+  font-weight: 300;
+  line-height: 1.16;
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+  color: #111;
+}
+
+.desc {
+  margin: 0;
+  max-width: 44rem;
+  font-size: 1.6rem;
+  line-height: 1.75;
+  word-break: keep-all;
+  color: #111;
+}
+
+.view_link {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 0.9rem 1.6rem 0.7rem;
+  border-radius: 0.3rem;
+  background: rgba(17, 17, 17, 0.08);
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: #111;
+}
+
+.view_link:hover { background: #111; color: #fff; }
+.view_link::after{content:"";flex:none;width:2.2rem;height:.8rem;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 9' fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M0 4.5h25M21.5 1l3.5 3.5-3.5 3.5'/%3E%3C/svg%3E") center / contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 9' fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M0 4.5h25M21.5 1l3.5 3.5-3.5 3.5'/%3E%3C/svg%3E") center / contain no-repeat;transition:transform .25s;}
+.view_link:hover::after{transform:translateX(.3rem);}
+
+
+/* 3열: 화면 (어두운 테두리 프레임) */
+.shotCol {
+  display: flex;
+  align-items: flex-start;
+  padding: 4rem clamp(2.4rem, 4vw, 6.4rem);
+}
+
+.shot {
+  display: block;
+  width: 100%;
+  padding: 1rem;
+  background: #222;
+  text-decoration: none;
+}
+
+.shot:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+
+.view {
+  position: relative;
+  overflow: hidden;
+  background: #fff;
+}
+
+.view .imgMain {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 60rem;
+  object-fit: cover;
+  object-position: top;
+}
+
+.view .imgSub {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+
+.view .imgSub { opacity: 0; transition: opacity 0.45s ease; }
+
+/* 세로로 긴 서브 이미지는 가운데에 맞춤 */
+.view .imgSub.tall {
+  object-fit: contain;
+  object-position: center;
+  background: #eef1f5;
+}
+
+@media (hover: hover) {
+  .hasSub:hover .view .imgSub { opacity: 1; }
+}
+
+/* 터치 기기: 서브 이미지가 저절로 번갈아 보임 */
+@media (hover: none) {
+  .hasSub .view .imgSub { animation: subSwap 7s ease-in-out infinite; }
+}
+
+@keyframes subSwap {
+  0%, 38% { opacity: 0; }
+  50%, 88% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* 마우스 포인터를 따라다니는 반투명 띠 */
+.cursor { display: none; }
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1025px) {
+  .cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 50;
+    display: block;
+    pointer-events: none;
+  }
+
+  .cursor > .bar {
+    display: block;
+    margin: -1.6rem 0 0 -7rem;
+    width: 14rem;
+    height: 3.2rem;
+    overflow: hidden;
+    background: #111;
+    font-family: var(--mono);
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 3.2rem;
+    white-space: nowrap;
+    color: #fff;
+    opacity: 0;
+    transform: scaleX(0.4);
+    transition: opacity 0.25s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .track { display: inline-block; animation: viewFlow 6s linear infinite; }
+  .track, .track span { font: inherit; letter-spacing: inherit; color: #fff; }
+
+  .cursorOn > .bar { opacity: 1; transform: scaleX(1); }
+  .shot { cursor: none; }
+}
+
+@keyframes viewFlow { to { transform: translateX(-50%); } }
+
+/* ── 태블릿·모바일: 세로로 쌓임 ── */
+@media screen and (max-width: 1024px) {
+  .heading { padding: 8rem 0 1rem; }
+
+  .row {
+    grid-template-columns: 1fr;
+    min-height: 0;
+  }
+
+  .meta,
+  .text {
+    border-right: 0;
+    padding: 2rem 2.4rem 0;
+  }
+
+  .meta { flex-direction: column; align-items: flex-start; gap: 1.2rem; padding-top: 2.4rem; }
+  .chips { flex-direction: row; flex-wrap: wrap; justify-content: flex-start; gap: 0.6rem; }
+
+  .title { font-size: 2.8rem; }
+  .desc { max-width: none; font-size: 1.5rem; }
+  .view_link { margin-top: 0; }
+
+  .shotCol { order: 3; padding: 2rem 2.4rem 2.4rem; }
+}
+
+@media screen and (max-width: 767px) {
+  .head { padding: 1.1rem 1.6rem; }
+  .meta, .text { padding-left: 1.6rem; padding-right: 1.6rem; }
+  .title { font-size: 2.6rem; line-height: 1.2; }
+  .desc { font-size: 1.5rem; line-height: 1.75; }
+  .view_link { margin-top: 0.4rem; }
+  .shotCol { padding: 2rem 1.6rem 2.4rem; }
+  .shot { padding: 1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view .imgSub { animation: none; transition: none; }
+  .track { animation: none; }
+}

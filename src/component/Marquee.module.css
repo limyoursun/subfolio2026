@@ -1,0 +1,37 @@
+/* 기존 .flow 디자인: 굵은 글씨 + 하늘색→흰색 그라데이션, 왼쪽으로 흐름 */
+.band {
+  width: 100%;
+  overflow: hidden;
+}
+
+.track {
+  display: flex;
+  width: max-content;
+  animation: marquee linear infinite;
+}
+
+.group {
+  display: flex;
+  flex-shrink: 0;
+}
+
+.item {
+  flex-shrink: 0;
+  padding-right: 0.5em;
+  font-family: var(--serif);
+  font-size: clamp(5rem, 7vw, 10rem);
+  line-height: 1.05;
+  font-weight: 300;
+  letter-spacing: -0.03em;
+  white-space: pre;
+  color: #111;
+  
+}
+
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track { animation: none; }
+}

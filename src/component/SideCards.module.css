@@ -1,0 +1,187 @@
+@charset "utf-8";
+
+/* 프로젝트 목록 표 (에디토리얼 레퍼런스) */
+.wrap {
+  position: relative;
+  background: #fff;
+  padding-bottom: 12vh;
+}
+
+.heading {
+  width: 100%;
+  margin: 0;
+  padding: 6vh 0 6vh;
+  font-weight: 400;
+}
+
+.table {
+  position: relative;
+  z-index: 1;
+  border-top: 1px solid #111;
+}
+
+.head {
+  padding: 1.3rem 2.4rem;
+  border-bottom: 1px solid #111;
+  font-family: var(--mono);
+  font-size: 1.2rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: #111;
+}
+
+.body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 42rem;
+  border-bottom: 1px solid #111;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid #111;
+  background: #fff;
+}
+
+.row {
+  position: relative;
+  border-bottom: 1px solid #111;
+}
+
+.row:first-child { border-top: 0; }
+
+.name {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  height: 7rem;
+  padding: 0 2.4rem;
+  text-decoration: none;
+  font-family: var(--serif);
+  font-size: 3.4rem;
+  font-weight: 300;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: rgba(17, 17, 17, 0.38);
+  transition: color 0.25s;
+}
+
+.name span:first-child { font: inherit; letter-spacing: inherit; color: inherit; }
+.on .name { color: #111; }
+.name:focus-visible { outline: 3px solid #111; outline-offset: -3px; }
+
+.view {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding: 0.9rem 1.6rem 0.7rem;
+  border-radius: 0.3rem;
+  background: rgba(17, 17, 17, 0.08);
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  color: #111;
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.on .view, .name:focus-visible .view { opacity: 1; }
+.view::after{content:"";flex:none;width:2.2rem;height:.8rem;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 9' fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M0 4.5h25M21.5 1l3.5 3.5-3.5 3.5'/%3E%3C/svg%3E") center / contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 9' fill='none' stroke='black' stroke-width='1'%3E%3Cpath d='M0 4.5h25M21.5 1l3.5 3.5-3.5 3.5'/%3E%3C/svg%3E") center / contain no-repeat;transition:transform .25s;}
+.view:hover::after{transform:translateX(.3rem);}
+
+
+/* 모바일/태블릿 전용 정보 칩 (데스크톱은 미리보기 옆에 표시) */
+.chips { display: none; }
+.chips li,
+.pChips li {
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.3rem;
+  background: rgba(17, 17, 17, 0.08);
+  font-family: var(--mono);
+  font-size: 1.1rem;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: #111;
+}
+
+.mImg { display: none; }
+
+/* 오른쪽 미리보기 */
+.preview {
+  position: relative;
+  padding: 1.6rem 0 1.6rem 1.6rem;
+}
+
+.frame {
+  position: absolute;
+  top: 1.6rem;
+  right: 2rem;
+  left: 1.6rem;
+  display: flex;
+  gap: 1.6rem;
+  align-items: flex-start;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.frameOn { opacity: 1; pointer-events: auto; }
+
+.shot {
+  display: block;
+  flex: 0 1 62%;
+  text-decoration: none;
+  cursor: pointer;
+  min-width: 0;
+  padding: 1.4rem;
+  background: #222;
+}
+
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 50rem;
+  object-fit: cover;
+  object-position: top;
+}
+
+.pChips {
+  display: flex;
+  pointer-events: none;
+  flex: 1 1 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pChips li { max-width: 100%; overflow-wrap: anywhere; }
+
+@media screen and (max-width: 1024px) {
+  .body { display: block; min-height: 0; }
+  .list { border-right: 0; }
+  .preview { display: none; }
+
+  .row { padding-bottom: 2.4rem; border-color: transparent; border-bottom: 1px solid #111; }
+  .name { height: auto; padding: 2.4rem 2.4rem 1.2rem; font-size: 2.8rem; color: #111; }
+  .view { opacity: 1; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 1.6rem; padding: 0 2.4rem; list-style: none; }
+  .mImg { display: block; width: calc(100% - 4.8rem); margin: 0 2.4rem; padding: 1rem; background: #222; height: auto; max-height: 48rem; object-fit: cover; object-position: top; box-sizing: border-box; }
+}
+
+@media screen and (max-width: 767px) {
+  .name { font-size: 2.4rem; padding: 2rem 1.6rem 1rem; }
+  .chips { padding: 0 1.6rem; }
+  .mImg { width: calc(100% - 3.2rem); margin: 0 1.6rem; }
+  .head { padding: 1.1rem 1.6rem; }
+}

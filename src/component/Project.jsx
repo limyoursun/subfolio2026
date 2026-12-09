@@ -1,11 +1,20 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SplitType from "split-type";
+import Floaters from "./Floaters";
 
 /* style */
 import style from "./Project.module.css";
+
+const FLOATERS = [
+  { type: "starYellow", left: 96, top: 38, size: 5.4, speed: 0.6, rot: 12 },
+  { type: "sparkPink", left: 50, top: 46, size: 5.4, speed: 0.8, rot: 0, hideSm: true },
+  { type: "tapeYellowZig", left: 97, top: 58, size: 14, speed: 0.5, rot: -10, hideSm: true },
+  { type: "clover", left: 3, top: 84, size: 9.5, speed: 0.55, rot: -14 },
+  { type: "tapeGreen", left: 6, top: 58, size: 14, speed: 0.45, rot: -6, hideSm: true },
+];
 
 const baseUrl = `${import.meta.env.BASE_URL}images/`;
 gsap.registerPlugin(ScrollTrigger, SplitType);
@@ -48,118 +57,120 @@ function highlightCode(code) {
   return t.join("");
 }
 
-function Project({nameAbbr, bg, summary, client, period, keyword, name, url, duties, story, images, code}) {
-  const [imagesLoaded, setImagesLoaded] = useState(false);
-  const detailRef = useRef(null);
+/* 화면 캡처: 가로 이미지는 그대로, 세로로 긴 이미지는 가로로 긴 판 안에 한 번 감싸서 보여준다 */
+function ShotFrame({ src, alt }) {
+  const [ratio, setRatio] = useState(0); // 가로/세로
+  const check = (el) => {
+    if (el && el.naturalWidth) setRatio(el.naturalWidth / el.naturalHeight);
+  };
+  const tall = ratio > 0 && ratio < 0.9;
+  const frame = (
+    <div className="browser_frame">
+      <div className="browser_bar">
+        <span></span><span></span><span></span>
+        <div className="browser_url"></div>
+      </div>
+      <img ref={check} onLoad={(e) => check(e.currentTarget)} src={src} alt={alt} />
+    </div>
+  );
+  return tall ? (
+    <div className={style.wide} style={{ "--r": ratio }}>
+      {frame}
+    </div>
+  ) : (
+    frame
+  );
+}
+
+function Project({next, nameAbbr, bg, summary, client, period, keyword, name, url, duties, story, images, code}) {
 
   useEffect(() => {
     const ourText = new SplitType("span.tit", { types: "chars" });
     const chars = ourText.chars;
     gsap.fromTo(chars, { y: 200, opacity: 0 }, { y: 0, opacity: 1, stagger: 0.03, duration: 1, ease: "power4.out"});
-    gsap.fromTo(".img_tit", {width: "0", height: "0"},{width: "100%", height: "100%", duration: 1.3, delay: 0.2, ease: "back.inOut"});
     gsap.fromTo(".title_info > *", {y: 100, opacity: 0}, {y: 0, opacity: 1, stagger: 0.1, duration: 1.3, delay: 0.7, ease: "power4.inOut"});
     
-    const checkImagesLoaded = () => {
-      const imageElements = detailRef.current.querySelectorAll('img');
-      const allLoaded = Array.from(imageElements).every(img => img.complete);
-      return allLoaded;
-    };
-
-    const interval = setInterval(() => {
-      if (checkImagesLoaded()) {
-        setImagesLoaded(true);
-        clearInterval(interval);
-      }
-    }, 100);
-
-    return () => clearInterval(interval);
   }, [images]);
-
-  useEffect(() => {
-    if (imagesLoaded) {
-      function top_centered(num) {
-        return "'top " + num + "%'";
-      }
-      gsap.to(".info_l", {
-        scrollTrigger: {trigger: ".info_l", start: `${top_centered(13)} top`, end: "bottom bottom", scrub: 0.7, pin: true}});
-      gsap.to(".screen_pin", {
-        scrollTrigger: {trigger: ".screen_pin", start: `${top_centered(40)} center`, pin: true, scrub: 0.7,
-        onEnter: () => {
-            gsap.to(".screen_pin p", { "color": "#fff" });
-            gsap.to(".screen>img:first-of-type", {"background":`${bg[1]}`, "transform":"scale(1.01)" });
-          },
-          onLeaveBack: () => {
-            gsap.to(".screen_pin p", { "color": "transparent" });
-            gsap.to(".screen>img:first-of-type", {"background":"#fff", "transform":"scale(1)" });
-          },
-        },
-      });
-    }
-    return () => {
-      ScrollTrigger.getAll().forEach((trigger) => trigger.kill());
-      ScrollTrigger.refresh();
-    };
-  }, [imagesLoaded]);
 
   return (
     <section className={style.wrap}>
-      <div className={style.title} style={{background: `${bg[1]}`, backgroundSize: "cover"}}>
-        <div className="img_tit" style={{background: `${bg[0]}`}} aria-hidden="true"></div>
-        <h2>
+      <Floaters items={FLOATERS} />
+      <header className={style.title}>
+        <div className={style.topline}>
+          <span>PROJECT</span>
+          <span>{nameAbbr}</span>
+        </div>
+        <h2 aria-label={name}>
           {name.split("").map((title, index) => (
-            <span key={index} className="tit">{title}</span>
+            <span key={index} className="tit" aria-hidden="true">{title}</span>
           ))}
         </h2>
         <div className={`${style.title_info} title_info`}>
-          <div>
-            <dl>
+          <div className={style.summaryCol}>
+            <p className={style.summary}>{summary}</p>
+            {url && (
+              <a className={style.go} href={url} target="_blank" rel="noopener noreferrer">
+                라이브 사이트 보기
+              </a>
+            )}
+          </div>
+          <dl className={style.facts}>
+            <div>
               <dt>Client</dt>
               <dd>{client}</dd>
+            </div>
+            <div>
               <dt>Period</dt>
               <dd>{period}</dd>
+            </div>
+            <div>
               <dt>Keyword</dt>
-              <dd>
+              <dd className={style.chips}>
                 {keyword.map((kw, index) => (
-                  <div key={index}>{kw}</div>
+                  <span key={index}>{kw}</span>
                 ))}
               </dd>
-            </dl>
-            {url ?
-              <Link to={url} target="_blank" className="btn_arrow">
-                <span>Go to the Site</span>
-                <span className="btn_arrow_icon" aria-hidden="true">이동 화살표</span>
-              </Link>
-            :
-            <></>
-            }
-          </div>
-          <div><p>{summary}</p></div>
+            </div>
+          </dl>
+        </div>
+      </header>
+
+      <div className={style.ticker} style={{background: `${bg[1]}`}} aria-hidden="true">
+        <div className={style.tickerTrack}>
+          {[0, 1].map((g) => (
+            <div key={g} className={style.tickerGroup}>
+              {Array.from({ length: 8 }).map((_, i) => (
+                <span key={i}>DESCRIPTION</span>
+              ))}
+            </div>
+          ))}
         </div>
       </div>
-      <div ref={detailRef} className={`${style.info} detail`}>
-        <div className="info_l">
-          <ol>
-            <li>
-              <h4>Brief</h4>
-              <p>&nbsp;{duties}</p>
-            </li>
-            <li>
-              <h4>Story</h4>
-              {story.map((paragraph, index) => (
-                <p key={index}>&nbsp;{paragraph}</p>
-              ))}
-            </li>
-          </ol>
-        </div>
-        <div>
-          {images.slice(3, 6).map((img, index) => img[0] && (
-            <div key={index} className="browser_frame">
-              <div className="browser_bar">
-                <span></span><span></span><span></span>
-                <div className="browser_url"></div>
-              </div>
-              <img src={`${baseUrl}img_${nameAbbr}_${index + 1}.webp`} alt={img[1]} />
+
+      <div className={`${style.info} detail`}>
+        <div className={style.desc}>
+          <section className={style.section}>
+            <h3 className={style.label}>Background</h3>
+            <div className={style.text}>
+              <p>{duties}</p>
             </div>
+          </section>
+          <section className={style.section}>
+            <h3 className={style.label}>Highlights</h3>
+            <div className={style.text}>
+              {story.map((paragraph, index) => (
+                <p key={index}>{paragraph}</p>
+              ))}
+            </div>
+          </section>
+        </div>
+
+        <div className={style.shots}>
+          {images.slice(3, 6).map((img, index) => img[0] && (
+            <figure key={index} className={style.shot}>
+              <ShotFrame src={`${baseUrl}img_${nameAbbr}_${index + 1}.webp`} alt={img[1]} />
+              <figcaption>{String(index + 1).padStart(2, "0")} — SCREEN</figcaption>
+            </figure>
           ))}
           {code && code.map((block, index) => (
             <div key={index} className={style.code_block}>
@@ -172,22 +183,19 @@ function Project({nameAbbr, bg, summary, client, period, keyword, name, url, dut
           ))}
         </div>
       </div>
-      <div className={`${style.screen} screen`}>
-        <div className="screen_pin">
-          <div>
-            <p>TO GET MORE Information</p>
-            <p>프로젝트의 더 다양한 페이지 디자인을 확인하세요</p>
-          </div>
-        </div>
-        <ul className={style.screen_wrap} style={{ "background": `${bg[0]}`}}>
-          <li><img key={nameAbbr} src={`${baseUrl}img_${nameAbbr}_1.webp`} alt={images[0][1]}/></li>
-        {images.slice(6, 9).map((img, index) => img[0] && (
-          <li key={index}>
-            <img src={`${baseUrl}img_${nameAbbr}_detail_${index + 1}.webp`} alt={img[1]} />
-          </li>
-        ))}
-        </ul>
-      </div>
+
+      {next && (
+        <Link className={style.next} to={`/work/${next.nameAbbr}`} aria-label={`다음 프로젝트 ${next.name}`}>
+          <span className={style.nextLabel}>NEXT PROJECT</span>
+          <span className={style.nextBody}>
+            <span className={style.nextName}>{next.name}</span>
+            <span className={style.nextGo}>케이스 스터디 보기</span>
+          </span>
+          <span className={style.nextThumb}>
+            <img src={`${baseUrl}img_${next.nameAbbr}_1.webp`} alt="" loading="lazy" />
+          </span>
+        </Link>
+      )}
     </section>
   );
 }

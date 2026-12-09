@@ -1,0 +1,52 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.item {
+  position: absolute;
+  width: var(--s);
+  translate: -50% -50%;
+  will-change: transform;
+}
+
+.svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0.3rem 0.6rem rgba(40, 30, 20, 0.18));
+  animation: bob var(--bob, 6s) ease-in-out var(--delay, 0s) infinite alternate;
+}
+
+.corner {
+  position: absolute;
+  width: var(--s);
+}
+.corner img {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 0.3rem 0.7rem rgba(40, 30, 20, 0.2));
+}
+.c_tl { left: 0; top: 0; }
+.c_tr { right: 0; top: 0; }
+.c_bl { left: 0; bottom: 0; }
+.c_br { right: 0; bottom: 0; }
+
+@keyframes bob {
+  from { translate: 0 -0.8rem; rotate: -4deg; }
+  to { translate: 0 0.8rem; rotate: 4deg; }
+}
+
+@media (max-width: 767px) {
+  /* 모바일은 글자와 겹치지 않도록 꾸밈요소를 숨김 */
+  .item { display: none; }
+  .corner { width: calc(var(--s) * 0.6); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svg { animation: none; }
+}

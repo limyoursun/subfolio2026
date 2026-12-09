@@ -1,16 +1,17 @@
 import { lazy, Suspense } from "react";
 import { Route, Routes } from "react-router-dom";
 
-import Header from "./Header";
 import Home from "./../pages/Home";
 import ScrollToTop from './ScrollToTop';
+import SmoothScroll from './SmoothScroll';
+import Footer from './Footer';
 
 const Detail = lazy(() => import("../pages/Detail"));
 
 function Layout() {
   return (
     <>
-      <Header/>
+      <SmoothScroll/>
       <ScrollToTop/>
       <main>
         <Routes>
@@ -22,6 +23,7 @@ function Layout() {
           }/>
         </Routes>
       </main>
+      <Footer/>
     </>
   );
 }

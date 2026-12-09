@@ -1,23 +1,230 @@
 @charset "utf-8";
-.wrap{position:relative;height:100vh;background:url(../assets/images/bg_portfolio2024.webp)center bottom;background-size:cover;background-attachment:fixed;overflow:hidden;height:100vh;}
-.wrap h1{position:relative;z-index:1;text-align:center;line-height:1;transform:translateY(30vh);}
-.wrap article{position:absolute;z-index:0;top:0;left:0;width:100%;height:100%;backdrop-filter:blur(5px);overflow:hidden;}
-.wrap article > img{position:absolute;top:0;left:0;object-fit:contain;z-index:0;pointer-events:none;transition:all 1.2s cubic-bezier(0.215, 0.61, 0.355, 1);}
-.wrap h1 > div{position:relative;z-index:1;display:inline-block;margin-right:-4rem;}
-.wrap h1 > div img{width:100%;height:100%;object-fit:cover;}
-.wrap span{display:inline-block;font-size:30rem;color:#fff;line-height:1;font-family:"Syncopate",sans-serif;font-weight:500;}
-.wrap > div {position:absolute;bottom:-400px;z-index:0;height:0;border-left:calc(50vw - 9px) solid transparent;border-top:0 solid transparent;border-bottom:280px solid var(--bg_color);border-right:calc(50vw - 8px) solid transparent;}
 
-@media screen and (max-width: 767px) { /* Mobile */
-  .wrap span{font-size:20rem;}
+/* 스크롤 길이 = 영상 180 + 축소 100 + 마무리 20 + 화면 100 (vh) */
+.wrap {
+  position: relative;
+  height: 400vh;
+  background: var(--cream);
 }
 
-@media all and (min-width: 768px) and (max-width: 1024px) { /* Tablet  */
-  .wrap span{font-size:18rem;}
+.stage {
+  --f: 0;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  background: var(--cream);
 }
 
-@media all and (max-width: 1025px) { /* Mobile & Tablet  */
-  .wrap{background-attachment:initial;background-position:center center;display:flex;align-items:center;justify-content:center;}
-  .wrap h1{transform:translateY(0);}
-  .wrap h1 > div{display:block;left:auto;margin:-8rem auto 0;width:55vw;}
+/* 풀영상에서 마우스를 따라다니는 SCROLL 커서 (마우스 기기 전용) */
+.scrollCursor { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .stage { cursor: none; }
+  .stage a, .stage button { cursor: pointer; }
+
+  .scrollCursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 40;
+    display: block;
+    pointer-events: none;
+    will-change: transform;
+  }
+
+  .scrollCursor .bar {
+    display: block;
+    margin: -1.6rem 0 0 -7rem;
+    width: 14rem;
+    height: 3.2rem;
+    overflow: hidden;
+    background: #111;
+    opacity: 0;
+    transform: scaleX(0.4);
+    transition: opacity 0.25s, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* 글자가 위로 굴러 올라가는 띠 */
+  .scrollCursor .track { display: block; animation: scrollRoll 3.6s linear infinite; }
+  .scrollCursor .set { display: block; }
+  .scrollCursor b {
+    display: block;
+    height: 3.2rem;
+    font-family: var(--mono);
+    font-size: 1.2rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    line-height: 3.2rem;
+    text-align: center;
+    color: #fff;
+  }
+
+  .cursorOn .bar { opacity: 1; transform: scaleX(1); }
+}
+
+@keyframes scrollRoll { from { transform: translateY(-50%); } to { transform: translateY(0); } }
+
+
+/* 영상 프레임: 풀스크린에서 가운데 카드로 줄어듦 (크기는 JS가 제어) */
+.frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 100vh;
+  transform: translate(-50%, -50%);
+  overflow: hidden;
+  background: transparent; /* 검은 배경이 가장자리에 외곽선처럼 비치지 않도록 */
+  will-change: width, height;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── 접근성: 움직임 줄이기 → 스크롤 연동 없이 차례로 읽히는 정적 레이아웃 ── */
+@media (prefers-reduced-motion: reduce) {
+  .wrap { height: auto; }
+
+  .stage {
+    position: static;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2.4rem;
+    height: auto;
+    padding: 12vh 5vw 10vh;
+    overflow: visible;
+  }
+
+  .frame {
+    position: static;
+    width: min(92vw, 900px) !important;
+    height: auto !important;
+    transform: none;
+    overflow: visible;
+    background: none;
+    border-radius: 0 !important;
+  }
+
+  .video {
+    position: static;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: 2rem;
+    filter: none !important;
+    transform: none !important;
+  }
+
+  @media (max-width: 767px) {
+    .video { aspect-ratio: 9 / 16; max-height: 80vh; object-fit: cover; }
+  }
+}
+
+/* ── GitHub / 메일 아이콘: 좌측 상단, 가는 선 아이콘 ── */
+.sns {
+  position: absolute;
+  left: 2.8rem;
+  top: 2.8rem;
+  z-index: 3;
+  display: flex;
+  gap: 1.2rem;
+  visibility: hidden;
+  opacity: 0;
+  will-change: opacity, transform;
+}
+
+.snsBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 8rem;
+  height: 7rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  transition: transform 0.25s;
+}
+
+.snsBtn span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  /* 흰 선 이미지를 완전 블랙으로 */
+  filter: brightness(0);
+}
+
+.github span { background-image: url(../assets/images/img_github.png); }
+.mail span { background-image: url(../assets/images/img_mail.png); }
+
+.snsBtn:hover,
+.snsBtn:focus-visible { transform: translateY(-3px); }
+
+.github:hover span,
+.github:focus-visible span { background-image: url(../assets/images/img_github.gif); }
+.mail:hover span,
+.mail:focus-visible span { background-image: url(../assets/images/img_mail.gif); }
+
+.snsBtn:focus-visible {
+  outline: 2px solid #333;
+  outline-offset: 2px;
+}
+
+.toast {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 0.8rem);
+  padding: 0.8rem 1.4rem;
+  border-radius: 99rem;
+  background: #111;
+  font-family: var(--serif);
+  font-size: 1.4rem;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: #fff;
+  opacity: 0;
+  transform: translateY(-0.4rem);
+  pointer-events: none;
+  transition: opacity 0.25s, transform 0.25s;
+}
+.toastOn { opacity: 1; transform: none; }
+
+
+@media screen and (max-width: 767px) {
+  .sns { left: 1.4rem; top: 1.8rem; gap: 0.6rem; }
+  .snsBtn { width: 6.4rem; height: 5.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sns {
+    position: static;
+    transform: none !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+  .snsBtn { transition: none; }
 }

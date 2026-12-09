@@ -1,23 +1,17 @@
 // import component
 import Main from "./../component/Main";
-import Introduce from "./../component/Introduce";
-import Work from "../component/Work";
+import Intro from "../component/Intro";
+import Showcase from "../component/Showcase";
+import SideCards from "../component/SideCards";
 import Cv from "./../component/Cv";
-import Side from "../component/Side";
 
 function Home() {
   return (
     <>
       <Main />
-      <Introduce/>
-      <Work />
-      <div className="flow">
-        <div>
-          <span>TO GET MORE Event PROJECT</span>
-          <span>TO GET MORE Event PROJECT</span>
-        </div>
-      </div>
-      <Side/>
+      <Intro />
+      <Showcase id="workWrap" />
+      <SideCards id="sideWrap" />
       <Cv/>
     </>
   );

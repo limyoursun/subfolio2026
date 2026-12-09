@@ -5,6 +5,10 @@
 
 :root{
   --bg_color:#fff;
+  --cream:#fff;
+  --blue:#111;
+  --mono:"DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --serif:"Newsreader", "Noto Serif KR", Georgia, serif;
   --point_color:#ff7700;
   --point_color_2:#000;
 }
@@ -21,14 +25,6 @@ body{background-color:var(--bg_color);}
 .m_con{display:none !important;}
 
 /* button */
-.btn_top{position:fixed;z-index:9999;right:3rem;bottom:3rem;width:80px;height:80px;background:url(../assets/images/bg_top.png);background-size:cover;font-size:1.5rem;line-height:3.5rem;text-align:center;font-size:0;}
-.btn_top + span{position:fixed;z-index:9999;right:7.5rem;bottom:7.7rem;}
-.btn_top + span::before,button + span::after{position:absolute;top:0;display:inline-block;content:'';width:.3rem;height:1rem;background-color:#ff7700;transform:rotate(0deg);transition:.3s;}
-.btn_top + span::before{left:10px;}
-.btn_top + span::after{left:-2px;}
-.btn_top:hover + span{opacity:1;}
-.btn_top:hover + span::before{left:8px;height:1.4rem;transform:rotate(-45deg);}
-.btn_top:hover + span::after{left:0;height:1.4rem;transform:rotate(45deg);}
 .btn_arrow {display:inline-flex;align-items:center;justify-content:center;min-width:220px;height:55px;padding:0 1.5rem 0 2.5rem;border-radius:35px;box-shadow:0 0 0 1px inset #fff;overflow:hidden;position:relative;}
 .btn_arrow:before,
 .btn_arrow:after {position:absolute;top:0;left:0;content:"";width:0;height:100%;border-radius:35px;transition:width 0.3s;}.btn_arrow:hover:before,
@@ -71,8 +67,7 @@ body{background-color:var(--bg_color);}
 
 @media screen and (max-width: 767px) { /* Mobile */
   *{font-size:6px;}
-  .btn_top{right:0;bottom:0;}
-  .flow{margin-top:15rem;}
+    .flow{margin-top:15rem;}
   .screen_pin p{font-size:4rem;}
   .screen_pin p:last-child{font-size:2.8rem;}
   .btn_arrow span {padding:1.2rem;font-size:2.5rem;}
@@ -80,8 +75,7 @@ body{background-color:var(--bg_color);}
 
 @media all and (min-width: 768px) and (max-width: 1024px) { /* Tablet  */
   *{font-size:8.5px;}
-  .btn_top{right:2.2rem;bottom:2.2rem;}
-  .screen_pin p{font-size:4rem;}
+    .screen_pin p{font-size:4rem;}
   .screen_pin p:last-child{font-size:2.8rem;}
 }
 
