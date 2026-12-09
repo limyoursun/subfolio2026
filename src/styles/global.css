@@ -1,5 +1,4 @@
 @charset "utf-8";
-@font-face {font-family:"Noto Sans KR"; src:url(../assets/font/NotoSansKR-VariableFont_wght.ttf);}
 @font-face {font-family:"Syncopate"; src:url(../assets/font/Syncopate-Regular.ttf);}
 @font-face {font-family:"Playball";src:url(../assets/font/Playball-Regular.ttf);}
 
@@ -12,7 +11,7 @@
   --point_color:#ff7700;
   --point_color_2:#000;
 }
-*{margin:0;padding:0;font-size:10px;font-family:"Noto Sans KR";letter-spacing:-.08em;color:#333;box-sizing:border-box;}
+*{margin:0;padding:0;font-size:10px;font-family:"Noto Sans KR Variable";letter-spacing:-.08em;color:#333;box-sizing:border-box;}
 a{cursor:pointer;text-decoration:none;}
 button{cursor:pointer;border:none;background:transparent;}
 ol, ul, li{list-style:none;}

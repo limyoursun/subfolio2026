@@ -59,6 +59,18 @@ function Main() {
     video.pause();
     video.currentTime = 0;
 
+    // iOS 사파리 등은 재생 전까지 영상을 받지 않음: 음소거 재생을 잠깐 걸었다 멈춰서 로딩을 깨움
+    const unlock = () => {
+      const p = video.play();
+      if (p && p.then) p.then(() => video.pause()).catch(() => {});
+    };
+    if (window.matchMedia("(pointer: coarse)").matches) unlock();
+    const onFirstTouch = () => {
+      unlock();
+      window.removeEventListener("touchstart", onFirstTouch);
+    };
+    window.addEventListener("touchstart", onFirstTouch, { passive: true });
+
     // 움직임 줄이기 설정: 스크롤 연동 애니메이션 대신 정적인 레이아웃을 보여줌
     const reduceMq = window.matchMedia("(prefers-reduced-motion: reduce)");
     let wasReduced = false;
@@ -172,6 +184,7 @@ function Main() {
     window.addEventListener("resize", onResize);
 
     return () => {
+      window.removeEventListener("touchstart", onFirstTouch);
       cancelAnimationFrame(raf);
       window.removeEventListener("scroll", calcTarget);
       window.removeEventListener("resize", onResize);

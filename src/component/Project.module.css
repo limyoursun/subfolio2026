@@ -8,12 +8,12 @@
 .title h2 *{font-family:inherit;font-size:inherit;font-weight:inherit;line-height:inherit;color:inherit;}
 .title_info{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);border-top:1px solid #111;}
 .summaryCol{display:flex;flex-direction:column;align-items:flex-start;gap:2rem;padding:2.4rem 2.4rem 3.2rem;border-right:1px solid #111;}
-.summary{margin:0;font-family:"Noto Sans KR",sans-serif;letter-spacing:-0.05em;font-size:1.5rem;font-weight:400;line-height:1.8;color:#111;word-break:keep-all;overflow-wrap:anywhere;}
+.summary{margin:0;font-family:"Noto Sans KR Variable",sans-serif;letter-spacing:-0.05em;font-size:1.5rem;font-weight:400;line-height:1.8;color:#111;word-break:keep-all;overflow-wrap:anywhere;}
 .facts{margin:0;}
 .facts > div{display:grid;grid-template-columns:11rem minmax(0,1fr);border-bottom:1px solid #111;}
 .facts > div:last-child{border-bottom:0;}
 .facts dt{margin:0;padding:1.6rem 2.4rem;font-family:var(--mono);font-size:1.2rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#111;}
-.facts dd{margin:0;padding:1.4rem 2.4rem 1.4rem 0;font-family:"Noto Sans KR",sans-serif;letter-spacing:-0.05em;font-size:1.4rem;font-weight:400;line-height:1.5;color:#111;overflow-wrap:anywhere;}
+.facts dd{margin:0;padding:1.4rem 2.4rem 1.4rem 0;font-family:"Noto Sans KR Variable",sans-serif;letter-spacing:-0.05em;font-size:1.4rem;font-weight:400;line-height:1.5;color:#111;overflow-wrap:anywhere;}
 .chips{display:flex;flex-wrap:wrap;gap:.6rem;align-items:flex-start;}
 .chips span{padding:.5rem .9rem;border-radius:.3rem;background:rgba(17,17,17,.08);font-family:var(--mono);font-size:1.2rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;line-height:1.4;color:#111;}
 .go{display:inline-flex;align-items:center;gap:2rem;padding:1rem 1.8rem .8rem;border-radius:.3rem;background:rgba(17,17,17,.08);font-family:var(--serif);font-size:1.6rem;font-weight:400;letter-spacing:-.02em;text-decoration:none;color:#111;transition:background .25s,color .25s;}
@@ -35,7 +35,7 @@
 .section:last-child{border-bottom:0;}
 .label{margin:0;padding:1.6rem 2.4rem;border-bottom:1px solid rgba(17,17,17,.25);font-family:var(--mono);font-size:1.2rem;font-weight:500;letter-spacing:.08em;text-transform:uppercase;color:#111;}
 .text{padding:2rem 2.4rem 3rem;min-width:0;}
-.text p{margin:0 0 2.4rem;max-width:72rem;font-family:"Noto Sans KR",sans-serif;letter-spacing:-0.05em;font-size:1.5rem;font-weight:400;line-height:1.85;color:#111;word-break:keep-all;overflow-wrap:anywhere;}
+.text p{margin:0 0 2.4rem;max-width:72rem;font-family:"Noto Sans KR Variable",sans-serif;letter-spacing:-0.05em;font-size:1.5rem;font-weight:400;line-height:1.85;color:#111;word-break:keep-all;overflow-wrap:anywhere;}
 .text p:last-child{margin-bottom:0;}
 .shots{display:flex;flex-direction:column;gap:4rem;min-width:0;border-left:1px solid #111;padding:4rem clamp(2.4rem,5vw,8rem);background:#f4f4f2;}
 .shot{margin:0;}
