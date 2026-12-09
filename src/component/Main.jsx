@@ -225,6 +225,7 @@ function Main() {
             ref={videoRef}
             className={style.video}
             src={`${basePath}assets/${portrait ? "main_video_m" : "main_video"}.mp4`}
+            poster={`${basePath}assets/${portrait ? "main_poster_m" : "main_poster"}.webp`}
             muted
             playsInline
             preload="auto"
