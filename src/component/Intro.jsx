@@ -96,8 +96,10 @@ function Intro() {
           기록하는 일에 즐거움을 느끼며,
           <br className={style.br} /> 기록을 바탕으로 — 더 나은
           <br className={style.br} /> 결과를 만들고자 노력합니다.
-          <br className={style.br} /> 멋진 (협업)으로 함께 성장하는
-          <br className={style.br} /> (즐거움)을 느끼고 싶습니다.
+          <span className={style.para}>
+            멋진 <em className={style.hl}>(협업)</em>으로 함께 성장하는
+            <br className={style.br} /> <em className={style.hl}>(즐거움)</em>을 느끼고 싶습니다.
+          </span>
         </h2>
       </div>
     </section>
