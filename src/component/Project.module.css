@@ -94,3 +94,15 @@
 .code_block :global(.hl-bool){color:#569cd6;}
 .code_block :global(.hl-num){color:#b5cea8;}
 .code_block :global(.hl-id){color:#9cdcfe;}
+
+/* 좌측 상단 고정 뒤로가기 */
+.back{position:fixed;left:2.4rem;top:2.4rem;z-index:50;display:inline-flex;align-items:center;gap:1rem;height:3.6rem;padding:0 1.6rem 0 1.4rem;border:0;border-radius:.3rem;background:rgba(240,240,240,.88);backdrop-filter:blur(6px);font-family:var(--mono);font-size:1.2rem;font-weight:500;letter-spacing:.12em;color:#111;cursor:pointer;transition:background .25s,color .25s;}
+.back::before{content:"";width:2.2rem;height:1rem;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M21 5H1M5 1L1 5l4 4' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 22 10'%3E%3Cpath d='M21 5H1M5 1L1 5l4 4' fill='none' stroke='black' stroke-width='1'/%3E%3C/svg%3E") center/contain no-repeat;}
+@media (hover:hover){.back:hover{background:#111;color:#fff;}}
+.back:focus-visible{outline:2px solid #111;outline-offset:2px;}
+@media (max-width:767px){.back{left:1.4rem;top:1.4rem;height:3.2rem;padding:0 1.2rem;font-size:1.1rem;}}
+
+/* BACK 버튼 자리 만큼 윗줄을 비워 둠 */
+.topline{min-height:6rem;align-items:center;padding-left:14rem;}
+.back{top:1.2rem;}
+@media (max-width:767px){.topline{min-height:5.6rem;padding-left:11rem;}.back{top:1.2rem;}}

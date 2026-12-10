@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import SplitType from "split-type";
@@ -92,8 +92,19 @@ function Project({next, nameAbbr, bg, summary, client, period, keyword, name, ur
     
   }, [images]);
 
+  // 뒤로가기: 사이트 안에서 왔으면 이전 화면(스크롤 위치 복원), 바로 들어왔으면 메인으로
+  const navigate = useNavigate();
+  const location = useLocation();
+  const goBack = () => {
+    if (location.key !== "default") navigate(-1);
+    else navigate("/");
+  };
+
   return (
     <section className={style.wrap}>
+      <button type="button" className={style.back} onClick={goBack} aria-label="이전 페이지로 돌아가기">
+        BACK
+      </button>
       <Floaters items={FLOATERS} />
       <header className={style.title}>
         <div className={style.topline}>

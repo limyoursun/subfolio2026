@@ -41,18 +41,42 @@ const ScrollToTop = () => {
     if (navType === 'POP') {
       const y = read()[key];
       if (typeof y === 'number') {
+        // 이미지·영상이 늦게 로드되며 페이지 높이가 바뀌어도 자리를 지키도록
+        // 목표 위치에 닿은 뒤에도 잠시 계속 맞춰 줌 (사용자가 직접 스크롤하면 즉시 중단)
         let raf = 0;
+        let stop = false;
         const t0 = performance.now();
+        let settledAt = 0;
+        const cancel = () => { stop = true; };
+        const opts = { passive: true, once: true };
+        window.addEventListener('wheel', cancel, opts);
+        window.addEventListener('touchstart', cancel, opts);
+        window.addEventListener('keydown', cancel, opts);
         const tryRestore = () => {
-          const enough = document.documentElement.scrollHeight >= y + window.innerHeight;
-          if (enough || performance.now() - t0 > 2000) {
-            jump(y);
+          if (stop) return;
+          const now = performance.now();
+          const enough = document.documentElement.scrollHeight >= y + window.innerHeight - 2;
+          if (enough) {
+            if (Math.abs(window.scrollY - y) > 2) {
+              if (window.lenis) window.lenis.resize();
+              jump(y);
+              settledAt = now;
+            } else if (!settledAt) settledAt = now;
+            if (now - settledAt > 1200) return; // 1.2초간 자리 유지되면 종료
+          } else if (now - t0 > 4000) {
+            jump(y); // 끝내 높이가 모자라면 갈 수 있는 곳까지
             return;
           }
+          if (now - t0 > 6000) return;
           raf = requestAnimationFrame(tryRestore);
         };
         tryRestore();
-        return () => cancelAnimationFrame(raf);
+        return () => {
+          cancelAnimationFrame(raf);
+          window.removeEventListener('wheel', cancel);
+          window.removeEventListener('touchstart', cancel);
+          window.removeEventListener('keydown', cancel);
+        };
       }
     }
 
