@@ -121,7 +121,7 @@ function Showcase({ id = "workWrap", type = "work", title = "PROJECT" }) {
                 <ul className={style.chips} aria-label="프로젝트 정보">
                   <li>{work.client}</li>
                   <li>{work.period}</li>
-                  {work.keyword && work.keyword.map((k) => <li key={k}>{k}</li>)}
+                  {work.keyword && work.keyword.slice(0, 3).map((k) => <li key={k}>{k}</li>)}
                 </ul>
               </div>
 

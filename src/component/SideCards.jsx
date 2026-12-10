@@ -65,7 +65,7 @@ function SideCards({ id = "sideWrap" }) {
                 <ul className={style.chips} aria-label="프로젝트 정보">
                   <li>{work.period}</li>
                   <li>{work.client}</li>
-                  {work.keyword.map((k) => (
+                  {work.keyword.slice(0, 3).map((k) => (
                     <li key={k}>{k}</li>
                   ))}
                 </ul>
@@ -90,7 +90,7 @@ function SideCards({ id = "sideWrap" }) {
                 <ul className={style.pChips}>
                   <li>{work.period}</li>
                   <li>{work.client}</li>
-                  {work.keyword.map((k) => (
+                  {work.keyword.slice(0, 3).map((k) => (
                     <li key={k}>{k}</li>
                   ))}
                 </ul>
